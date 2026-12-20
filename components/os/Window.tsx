@@ -2,8 +2,11 @@
 
 import { useRef } from "react";
 import type { ReactNode } from "react";
+import { getDictionary } from "@/lib/dictionary";
+import type { Locale } from "@/lib/i18n";
 
 type WindowProps = {
+  locale: Locale;
   title: string;
   icon: ReactNode;
   x: number;
@@ -23,6 +26,7 @@ type WindowProps = {
 };
 
 export function Window({
+  locale,
   title,
   icon,
   x,
@@ -39,6 +43,7 @@ export function Window({
   onMove,
   children,
 }: WindowProps) {
+  const dict = getDictionary(locale);
   const drag = useRef<{ dx: number; dy: number } | null>(null);
 
   function startDrag(event: React.PointerEvent<HTMLElement>) {
@@ -93,7 +98,7 @@ export function Window({
         </span>
         <button
           type="button"
-          aria-label={`Minimize ${title}`}
+          aria-label={dict.minimize(title)}
           onClick={onMinimize}
           className="bevel-out flex h-5 w-5 items-center justify-center active:shadow-[var(--shadow-in)]"
         >
@@ -105,7 +110,7 @@ export function Window({
           <button
             type="button"
             aria-label={
-              maximized ? `Restore ${title}` : `Maximize ${title}`
+              maximized ? dict.restore(title) : dict.maximize(title)
             }
             onClick={onToggleMaximize}
             className="bevel-out flex h-5 w-5 items-center justify-center active:shadow-[var(--shadow-in)]"
@@ -143,7 +148,7 @@ export function Window({
         ) : null}
         <button
           type="button"
-          aria-label={`Close ${title}`}
+          aria-label={dict.close(title)}
           onClick={onClose}
           className="bevel-out flex h-5 w-5 items-center justify-center active:shadow-[var(--shadow-in)]"
         >

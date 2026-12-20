@@ -17,6 +17,11 @@ All content is data-driven - edit these files, not the components:
 - `data/profile.ts` - name, role, tagline, about, contact, social links.
 - `data/projects.ts` - one object per project. Add a project by appending to the array.
 - `data/skills.ts` - skills grouped by category.
+- `lib/dictionary.ts` - interface copy (buttons, window titles, labels).
+
+The site is in English and French. Text in `data/` is written as `{ en: "...", fr: "..." }`; a
+plain string reads the same in both languages. French is served at `/fr` and `/fr/cv`, and `/`
+and `/cv` follow the visitor's saved choice or browser language.
 
 ## Build and deploy
 

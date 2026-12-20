@@ -1,12 +1,14 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
+import { tr } from "@/lib/i18n";
 
-export const alt = `youssefOS - ${profile.name}, ${profile.role}`;
+export const alt = `youssefOS - ${profile.name}, ${tr(profile.role, "en")}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Link preview image: a youssefOS window on the desktop, generated at build
-// time from the same profile data the site renders.
+// time from the same profile data the site renders (English copy, shared by
+// both locales).
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
@@ -100,7 +102,7 @@ export default function OpenGraphImage() {
                 color: "#5a5951",
               }}
             >
-              {profile.role} - {profile.location}
+              {tr(profile.role, "en")} - {tr(profile.location, "en")}
             </div>
             <div
               style={{
@@ -110,7 +112,7 @@ export default function OpenGraphImage() {
                 lineHeight: 1.5,
               }}
             >
-              {profile.tagline}
+              {tr(profile.tagline, "en")}
             </div>
             <div style={{ display: "flex", marginTop: 32, gap: 14 }}>
               {["agentic ai", "machine learning", "backend"].map((label) => (

@@ -1,12 +1,12 @@
 import { profile } from "@/data/profile";
+import { getDictionary } from "@/lib/dictionary";
+import type { Locale } from "@/lib/i18n";
 
-export function Contact() {
+export function Contact({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
   return (
     <div className="space-y-4 p-4">
-      <p>
-        The fastest way to reach me is email. I read everything and reply
-        quickly.
-      </p>
+      <p>{dict.contact.intro}</p>
       <p className="bevel-field break-all px-3 py-2 font-mono text-sm">
         {profile.email}
       </p>
@@ -20,8 +20,8 @@ export function Contact() {
             className="btn"
           >
             {social.href.startsWith("mailto:")
-              ? "Send mail"
-              : `Open ${social.label}`}
+              ? dict.contact.sendMail
+              : dict.contact.open(social.label)}
           </a>
         ))}
       </div>

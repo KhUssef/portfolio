@@ -1,28 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getDictionary } from "@/lib/dictionary";
+import type { Locale } from "@/lib/i18n";
 
 const BOOT_SEEN_KEY = "youssefos-booted";
 const LINE_MS = 260;
 const DONE_DELAY_MS = 600;
 
-const bootLines = [
-  "memcheck ............... 640K ok",
-  "blackboard.sys ......... loaded",
-  "agents.sys ............. loaded",
-  "verifier.dll ........... loaded",
-  "espresso.drv ........... not found (continuing)",
-  "desktop ................ ready",
-];
-
 type BootProps = {
+  locale: Locale;
   // When true, the boot sequence is skipped for visitors who have already
   // seen it this session or who prefer reduced motion.
   skipIfSeen: boolean;
   onDone: () => void;
 };
 
-export function Boot({ skipIfSeen, onDone }: BootProps) {
+export function Boot({ locale, skipIfSeen, onDone }: BootProps) {
+  const { boot } = getDictionary(locale);
+  const lineCount = boot.lines.length;
   const [shown, setShown] = useState(0);
 
   useEffect(() => {
@@ -39,14 +35,14 @@ export function Boot({ skipIfSeen, onDone }: BootProps) {
     const interval = window.setInterval(() => {
       count += 1;
       setShown(count);
-      if (count >= bootLines.length) {
+      if (count >= lineCount) {
         window.clearInterval(interval);
         window.sessionStorage.setItem(BOOT_SEEN_KEY, "1");
         window.setTimeout(onDone, DONE_DELAY_MS);
       }
     }, LINE_MS);
     return () => window.clearInterval(interval);
-  }, [skipIfSeen, onDone]);
+  }, [skipIfSeen, onDone, lineCount]);
 
   return (
     <div className="fixed inset-0 z-[9000] flex flex-col justify-between bg-black p-6 text-[#c8ccc8] sm:p-10">
@@ -55,11 +51,11 @@ export function Boot({ skipIfSeen, onDone }: BootProps) {
           youssefOS
         </p>
         <p className="mt-1 font-mono text-xs text-[#7a807a]">
-          version 1.0 - Tunis build
+          {boot.version}
         </p>
       </div>
       <div className="font-mono text-xs leading-6 sm:text-sm">
-        {bootLines.slice(0, shown).map((line) => (
+        {boot.lines.slice(0, shown).map((line) => (
           <p key={line}>{line}</p>
         ))}
         <p aria-hidden="true" className="blink">
@@ -67,7 +63,7 @@ export function Boot({ skipIfSeen, onDone }: BootProps) {
         </p>
       </div>
       <p className="font-mono text-[11px] text-[#7a807a]">
-        press nothing to continue
+        {boot.hint}
       </p>
     </div>
   );

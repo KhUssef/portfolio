@@ -4,7 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { profile } from "@/data/profile";
-import type { WindowId, WindowState } from "@/components/os/types";
+import { getDictionary } from "@/lib/dictionary";
+import type { Locale } from "@/lib/i18n";
+import { localePath, tr } from "@/lib/i18n";
+import type { AppId, WindowId, WindowState } from "@/components/os/types";
 import { getWindowMeta } from "@/components/os/meta";
 import { Window } from "@/components/os/Window";
 import { Taskbar } from "@/components/os/Taskbar";
@@ -20,18 +23,18 @@ import {
 } from "@/components/os/icons";
 
 type DesktopShortcut = {
-  id: WindowId;
-  label: string;
+  id: AppId;
   icon: ReactNode;
 };
 
+// Labels come from the window titles in the dictionary.
 const shortcuts: DesktopShortcut[] = [
-  { id: "projects", label: "My Projects", icon: <FolderIcon /> },
-  { id: "welcome", label: "readme.txt", icon: <TextFileIcon /> },
-  { id: "about", label: "about.txt", icon: <TextFileIcon /> },
-  { id: "skills", label: "skills.sys", icon: <ChipIcon /> },
-  { id: "experience", label: "experience.log", icon: <BriefcaseIcon /> },
-  { id: "contact", label: "Mail", icon: <MailIcon /> },
+  { id: "projects", icon: <FolderIcon /> },
+  { id: "welcome", icon: <TextFileIcon /> },
+  { id: "about", icon: <TextFileIcon /> },
+  { id: "skills", icon: <ChipIcon /> },
+  { id: "experience", icon: <BriefcaseIcon /> },
+  { id: "contact", icon: <MailIcon /> },
 ];
 
 const externalShortcuts = profile.socials.filter(
@@ -50,7 +53,8 @@ const shortcutClass =
 const labelClass =
   "max-w-full text-center text-[11px] leading-tight break-words [text-shadow:1px_1px_0_rgb(0_0_0/0.7)]";
 
-export function Desktop() {
+export function Desktop({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
   const [wins, setWins] = useState<WindowState[]>(initialWindows);
   const [startOpen, setStartOpen] = useState(false);
   const [booting, setBooting] = useState(true);
@@ -171,7 +175,7 @@ export function Desktop() {
   const finishBoot = useCallback(() => setBooting(false), []);
 
   return (
-    <div aria-label="Desktop" className="fixed inset-0 overflow-hidden">
+    <div aria-label={dict.desktop} className="fixed inset-0 overflow-hidden">
       <div className="flex h-[calc(100dvh-40px)] flex-col flex-wrap content-start items-start gap-1 p-2">
         {shortcuts.map((shortcut) => (
           <button
@@ -181,10 +185,10 @@ export function Desktop() {
             className={shortcutClass}
           >
             <span className="h-8 w-8">{shortcut.icon}</span>
-            <span className={labelClass}>{shortcut.label}</span>
+            <span className={labelClass}>{dict.windows[shortcut.id]}</span>
           </button>
         ))}
-        <Link href="/cv" className={shortcutClass}>
+        <Link href={localePath(locale, "/cv")} className={shortcutClass}>
           <span className="h-8 w-8">
             <TextFileIcon />
           </span>
@@ -218,15 +222,16 @@ export function Desktop() {
       >
         youssefOS
         <span className="block text-xs font-normal sm:text-sm">
-          {profile.name} / {profile.role}
+          {profile.name} / {tr(profile.role, locale)}
         </span>
       </p>
 
       {wins.map((win) => {
-        const meta = getWindowMeta(win.id);
+        const meta = getWindowMeta(win.id, locale);
         return (
           <div key={win.id} className={win.minimized ? "hidden" : undefined}>
             <Window
+              locale={locale}
               title={meta.title}
               icon={meta.icon}
               x={win.x}
@@ -254,6 +259,7 @@ export function Desktop() {
 
       {startOpen ? (
         <StartMenu
+          locale={locale}
           onOpen={openWindow}
           onRestart={restart}
           onClose={() => setStartOpen(false)}
@@ -261,17 +267,18 @@ export function Desktop() {
       ) : null}
 
       <Taskbar
+        locale={locale}
         windows={wins}
         activeId={activeId}
         startOpen={startOpen}
-        iconFor={(id) => getWindowMeta(id).icon}
-        titleFor={(id) => getWindowMeta(id).title}
+        iconFor={(id) => getWindowMeta(id, locale).icon}
+        titleFor={(id) => getWindowMeta(id, locale).title}
         onToggleWindow={toggleFromTaskbar}
         onToggleStart={() => setStartOpen((open) => !open)}
       />
 
       {booting ? (
-        <Boot skipIfSeen={skipBootIfSeen} onDone={finishBoot} />
+        <Boot locale={locale} skipIfSeen={skipBootIfSeen} onDone={finishBoot} />
       ) : null}
     </div>
   );

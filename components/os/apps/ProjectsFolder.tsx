@@ -2,6 +2,8 @@ import { projects } from "@/data/projects";
 import type { Project } from "@/data/projects";
 import type { OpenWindow } from "@/components/os/types";
 import { AppIcon, domainFill } from "@/components/os/icons";
+import { getDictionary } from "@/lib/dictionary";
+import type { Locale } from "@/lib/i18n";
 
 // Projects render as files; the extension encodes the domain.
 const domainExtension: Record<Project["domain"], string> = {
@@ -14,7 +16,14 @@ export function projectFileName(project: Project): string {
   return `${project.slug}.${domainExtension[project.domain]}`;
 }
 
-export function ProjectsFolder({ open }: { open: OpenWindow }) {
+export function ProjectsFolder({
+  open,
+  locale,
+}: {
+  open: OpenWindow;
+  locale: Locale;
+}) {
+  const dict = getDictionary(locale);
   return (
     <div className="flex h-full flex-col">
       <ul className="grid flex-1 grid-cols-3 content-start gap-1 p-3 sm:grid-cols-5">
@@ -37,7 +46,7 @@ export function ProjectsFolder({ open }: { open: OpenWindow }) {
         ))}
       </ul>
       <p className="statusbar bg-[var(--color-chrome)] px-2 py-0.5 text-[11px] text-[var(--color-ink-muted)]">
-        {projects.length} object(s)
+        {dict.objectCount(projects.length)}
       </p>
     </div>
   );
