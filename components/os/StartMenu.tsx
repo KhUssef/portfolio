@@ -92,7 +92,7 @@ export function StartMenu({ locale, onOpen, onRestart, onClose }: StartMenuProps
           </li>
           <li>
             <a
-              href="/resume/cv.pdf"
+              href={dict.cv.pdfHref}
               target="_blank"
               onClick={onClose}
               className={itemClass}

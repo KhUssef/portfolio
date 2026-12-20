@@ -59,6 +59,8 @@ const en = {
   },
   cv: {
     windowTitle: "cv.doc",
+    // The downloadable CV in this language.
+    pdfHref: "/resume/cv.pdf",
     downloadPdf: "Download PDF",
     backToDesktop: "Back to desktop",
     experience: "Experience",
@@ -132,7 +134,8 @@ const fr: Dictionary = {
   },
   cv: {
     windowTitle: "cv.doc",
-    downloadPdf: "Télécharger le PDF (anglais)",
+    pdfHref: "/resume/cv-fr.pdf",
+    downloadPdf: "Télécharger le PDF",
     backToDesktop: "Retour au bureau",
     experience: "Expérience",
     projects: "Projets",

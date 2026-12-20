@@ -42,7 +42,7 @@ export default async function CvPage({ params }: PageParams) {
           </span>
           <span className="flex shrink-0 items-center gap-3">
             <a
-              href="/resume/cv.pdf"
+              href={dict.cv.pdfHref}
               className="text-[13px] text-white underline underline-offset-2"
             >
               {dict.cv.downloadPdf}

@@ -194,7 +194,7 @@ export function Desktop({ locale }: { locale: Locale }) {
           </span>
           <span className={labelClass}>cv.doc</span>
         </Link>
-        <a href="/resume/cv.pdf" target="_blank" className={shortcutClass}>
+        <a href={dict.cv.pdfHref} target="_blank" className={shortcutClass}>
           <span className="h-8 w-8">
             <TextFileIcon />
           </span>

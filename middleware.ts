@@ -88,5 +88,5 @@ function logHit(req: NextRequest, event: NextFetchEvent) {
 }
 
 export const config = {
-  matcher: ["/", "/cv", "/fr", "/fr/cv", "/en", "/en/cv", "/resume/cv.pdf"],
+  matcher: ["/", "/cv", "/fr", "/fr/cv", "/en", "/en/cv", "/resume/cv.pdf", "/resume/cv-fr.pdf"],
 };
